@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abwab Al-Haram | Premium Travel</title>
+    
+    <!-- Automatic Time-Based Theme Script -->
+    <script>
+        // Check local time: Day (6 AM to 6 PM) = Light Mode, Night = Dark Mode
+        const hour = new Date().getHours();
+        const isNight = hour < 6 || hour >= 18;
+        if (isNight) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+
+    <!-- Google Fonts: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Cairo', 'sans-serif'] },
+                    colors: {
+                        nusk: {
+                            navy: '#0c1e3e',       
+                            gold: '#cca352',       
+                            goldLight: '#e6c883',
+                            
+                            /* Luxurious Slate Dark Mode */
+                            darkBg: '#0f172a',     
+                            darkBase: '#020617',   
+                            darkCard: '#1e293b',   
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 20px 40px -15px rgba(0,0,0,0.05)',
+                        'glow': '0 0 20px rgba(204, 163, 82, 0.4)',
+                        'nav': '0 10px 40px -10px rgba(0,0,0,0.1)',
+                        'glass': '0 8px 32px 0 rgba(0, 0, 0, 0.3)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <!-- Custom CSS -->
+    <style>
+        body { background-color: #f8fafc; color: #0f172a; overflow-x: hidden; }
+        .dark body { background-color: #0f172a; color: #f1f5f9; }
+
+        .pattern-bg {
+            background-image: url('image_87af29.png');
+            background-size: 250px;
+            background-repeat: repeat;
+        }
+
+        /* -------------------------------------------
+           Figma Custom Cursor (No Border / Normal Style)
+        ------------------------------------------- */
+        body, html, * {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.5 24.5L6 5.5L25.5 13.5L16.5 16.5L8.5 24.5Z' fill='%23cca352'/%3E%3C/svg%3E") 6 6, auto;
+        }
+
+        /* Hover state for links & buttons (Turns Navy) */
+        a, button, [role="button"], input, select, .cursor-pointer, .hover-lift, i.ph-fill, i.ph {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.5 24.5L6 5.5L25.5 13.5L16.5 16.5L8.5 24.5Z' fill='%230c1e3e'/%3E%3C/svg%3E") 6 6, pointer !important;
+        }
+
+        /* Hover state for dark mode (Turns White) */
+        .dark a, .dark button, .dark [role="button"], .dark input, .dark select, .dark .cursor-pointer, .dark .hover-lift, .dark i.ph-fill, .dark i.ph {
+            cursor: url("data:image/svg+xml;charset=utf-8,%3Csvg width='32' height='32' viewBox='0 0 32 32' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M8.5 24.5L6 5.5L25.5 13.5L16.5 16.5L8.5 24.5Z' fill='%23ffffff'/%3E%3C/svg%3E") 6 6, pointer !important;
+        }
+
+        /* Dark Mode Twinkling Stars */
+        .stars-bg {
+            background-image: 
+                radial-gradient(2px 2px at 15% 25%, #ffffff, transparent),
+                radial-gradient(1px 1px at 35% 45%, #ffffff, transparent),
+                radial-gradient(2.5px 2.5px at 55% 15%, #ffffff, transparent),
+                radial-gradient(1.5px 1.5px at 75% 55%, #ffffff, transparent),
+                radial-gradient(1px 1px at 85% 85%, #ffffff, transparent),
+                radial-gradient(2px 2px at 95% 35%, #ffffff, transparent),
+                radial-gradient(1.5px 1.5px at 25% 85%, #ffffff, transparent),
+                radial-gradient(1px 1px at 45% 95%, #ffffff, transparent),
+                radial-gradient(2.5px 2.5px at 65% 75%, #ffffff, transparent);
+            background-size: 400px 400px;
+            animation: twinkle 5s ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.3; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.02); }
+        }
+
+        /* Scroll Animations */
+        .reveal-up { opacity: 0; transform: translateY(50px); transition: all 0.9s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal-left { opacity: 0; transform: translateX(50px); transition: all 0.9s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal-right { opacity: 0; transform: translateX(-50px); transition: all 0.9s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal-zoom { opacity: 0; transform: scale(0.95); transition: all 0.9s cubic-bezier(0.5, 0, 0, 1); }
+        
+        .active.reveal-up, .active.reveal-left, .active.reveal-right, .active.reveal-zoom { opacity: 1; transform: translate(0) scale(1); }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        .hover-lift { transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+        .hover-lift:hover { transform: translateY(-10px); }
+        
+        /* Creative Hero Animations */
+        @keyframes spin-slow { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes spin-slow-reverse { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+        @keyframes float { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-15px) rotate(2deg); } }
+        @keyframes fly-path { 0% { left: -10%; opacity: 0; } 20% { opacity: 1; } 80% { opacity: 1; } 100% { left: 110%; opacity: 0; } }
+        
+        .animate-spin-slow { animation: spin-slow 25s linear infinite; }
+        .animate-spin-reverse { animation: spin-slow-reverse 35s linear infinite; }
+        .animate-float { animation: float 6s ease-in-out infinite; }
+        .animate-fly { animation: fly-path 4s ease-in-out infinite; }
+        
+        /* Drawn Airline Path Animation */
+        @keyframes draw-path {
+            to { stroke-dashoffset: -1000; }
+        }
+        .animated-flight-path {
+            stroke-dasharray: 12 12;
+            animation: draw-path 60s linear infinite;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+        }
+        .dark .glass-panel {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cca352; border-radius: 10px; }
+    </style>
+</head>
+<body class="transition-colors duration-500 antialiased">
+
+    <!-- Floating Navbar -->
+    <div class="fixed w-full z-50 top-4 md:top-6 px-4 sm:px-6 pointer-events-none">
+        <header class="max-w-6xl mx-auto bg-white/85 dark:bg-nusk-darkBg/85 backdrop-blur-xl border border-white/40 dark:border-white/10 rounded-full shadow-nav pointer-events-auto transition-colors duration-300 relative z-50">
+            <div class="px-5 md:px-8 h-16 md:h-20 flex justify-between items-center">
+                
+                <div class="flex items-center gap-3">
+                    <img src="logo.png" alt="Abwab Al-Haram Logo" class="h-10 md:h-12 w-auto object-contain transition-all duration-300 dark:brightness-0 dark:invert">
+                </div>
+                
+                <nav class="hidden md:flex items-center space-x-8 lg:space-x-10 rtl:space-x-reverse font-bold text-sm uppercase tracking-widest">
+                    <a href="#about" class="text-gray-700 dark:text-gray-300 hover:text-nusk-gold dark:hover:text-nusk-gold transition-colors" data-i18n="navAbout">About Us</a>
+                    <a href="#services" class="text-gray-700 dark:text-gray-300 hover:text-nusk-gold dark:hover:text-nusk-gold transition-colors" data-i18n="navServices">Services</a>
+                    <a href="#contact" class="text-gray-700 dark:text-gray-300 hover:text-nusk-gold dark:hover:text-nusk-gold transition-colors" data-i18n="navContact">Branches</a>
+                    <a href="#contact" class="text-gray-700 dark:text-gray-300 hover:text-nusk-gold dark:hover:text-nusk-gold transition-colors" data-i18n="navContactUs">Contact Us</a>
+                </nav>
+
+                <div class="flex items-center gap-2 md:gap-4">
+                    <button id="langToggle" class="px-3 py-1.5 rounded-full text-xs font-bold text-nusk-navy dark:text-white hover:bg-gray-100 dark:hover:bg-white/10 transition-colors uppercase tracking-widest">عربي</button>
+                    <div class="w-px h-6 bg-gray-200 dark:bg-white/20 hidden md:block"></div>
+                    <button id="themeToggle" class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 dark:bg-white/10 text-nusk-navy dark:text-white hover:bg-nusk-gold hover:text-white dark:hover:bg-nusk-gold transition-all">
+                        <i class="ph-fill ph-moon text-lg dark:hidden"></i>
+                        <i class="ph-fill ph-sun text-lg hidden dark:block"></i>
+                    </button>
+                    <button id="mobileMenuBtn" class="md:hidden w-10 h-10 rounded-full flex items-center justify-center text-nusk-navy dark:text-white hover:bg-gray-100 dark:hover:bg-white/10 focus:outline-none">
+                        <i id="mobileMenuIcon" class="ph ph-list text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobileMenu" class="absolute top-20 left-4 right-4 mt-2 bg-white/95 dark:bg-nusk-darkBg/95 backdrop-blur-xl border border-gray-200 dark:border-white/10 rounded-3xl shadow-2xl transition-all duration-300 origin-top transform scale-y-0 opacity-0 pointer-events-auto hidden md:hidden">
+            <nav class="flex flex-col px-6 py-8 space-y-4 font-bold text-center">
+                <a href="#about" class="mobile-link block py-3 text-gray-700 dark:text-gray-300 hover:text-nusk-gold hover:bg-gray-50 dark:hover:bg-white/5 rounded-xl transition-colors uppercase tracking-widest" data-i18n="navAbout">About Us</a>
+                <a href="#services" class="mobile-link block py-3 text-gray-700 dark:text-gray-300 hover:text-nusk-gold hover:bg-gray-50 dark:hover:bg-white/5 rounded-xl transition-colors uppercase tracking-widest" data-i18n="navServices">Services</a>
+                <a href="#contact" class="mobile-link block py-3 text-gray-700 dark:text-gray-300 hover:text-nusk-gold hover:bg-gray-50 dark:hover:bg-white/5 rounded-xl transition-colors uppercase tracking-widest" data-i18n="navContact">Branches</a>
+                <a href="#contact" class="mobile-link block py-3 text-gray-700 dark:text-gray-300 hover:text-nusk-gold hover:bg-gray-50 dark:hover:bg-white/5 rounded-xl transition-colors uppercase tracking-widest" data-i18n="navContactUs">Contact Us</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Creative Hero Section -->
+    <section class="relative min-h-[100svh] flex items-center overflow-hidden bg-gradient-to-br from-white via-gray-50 to-gray-200 dark:from-nusk-darkBase dark:via-nusk-darkBg dark:to-nusk-darkBase">
+        <!-- Static Background Patterns -->
+        <div class="absolute inset-0 pattern-bg opacity-[0.03] dark:opacity-[0.05] z-0"></div>
+
+        <!-- Dark Mode Stars -->
+        <div class="absolute inset-0 stars-bg hidden dark:block z-0 opacity-80"></div>
+
+        <!-- Animated Drawn Airlines Background -->
+        <div class="absolute inset-0 z-[5] pointer-events-none overflow-hidden">
+            <svg class="w-full h-full" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                <!-- Flight Path 1 -->
+                <path id="route1" d="M -200,600 C 300,100 1000,800 1600,200" fill="none" class="stroke-nusk-gold dark:stroke-white opacity-40 dark:opacity-20 animated-flight-path" stroke-width="2" />
+                
+                <!-- Flight Path 2 -->
+                <path id="route2" d="M -200,200 C 400,700 1100,200 1600,600" fill="none" class="stroke-nusk-gold dark:stroke-white opacity-30 dark:opacity-10 animated-flight-path" stroke-width="1.5" />
+
+                <!-- Airplane 1 -->
+                <g class="text-nusk-gold dark:text-white drop-shadow-[0_0_10px_rgba(204,163,82,0.8)] dark:drop-shadow-[0_0_12px_rgba(255,255,255,1)]">
+                    <g transform="scale(1.5) rotate(90) translate(-12, -12)">
+                        <!-- Clean SVG Plane Path -->
+                        <path fill="currentColor" d="M21 16.001l-8-5v-7.5c0-.828-.672-1.5-1.5-1.5s-1.5.672-1.5 1.5v7.5l-8 5v1.999l8-2.5v6.5l-2 1.5v1.499l3.5-1l3.5 1v-1.499l-2-1.5v-6.5l8 2.5v-1.999z"></path>
+                    </g>
+                    <animateMotion dur="40s" repeatCount="indefinite" rotate="auto">
+                        <mpath href="#route1"/>
+                    </animateMotion>
+                    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.01;0.95;1" dur="40s" repeatCount="indefinite" />
+                </g>
+
+                <!-- Airplane 2 -->
+                <g class="text-nusk-gold dark:text-white drop-shadow-[0_0_10px_rgba(204,163,82,0.8)] dark:drop-shadow-[0_0_12px_rgba(255,255,255,1)]">
+                    <g transform="scale(1) rotate(90) translate(-12, -12)">
+                        <path fill="currentColor" d="M21 16.001l-8-5v-7.5c0-.828-.672-1.5-1.5-1.5s-1.5.672-1.5 1.5v7.5l-8 5v1.999l8-2.5v6.5l-2 1.5v1.499l3.5-1l3.5 1v-1.499l-2-1.5v-6.5l8 2.5v-1.999z"></path>
+                    </g>
+                    <animateMotion dur="55s" repeatCount="indefinite" rotate="auto">
+                        <mpath href="#route2"/>
+                    </animateMotion>
+                    <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.01;0.95;1" dur="55s" repeatCount="indefinite" />
+                </g>
+            </svg>
+        </div>
+
+        <!-- Main Content -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full grid lg:grid-cols-2 gap-10 md:gap-12 items-center pt-32 pb-16 text-center lg:text-left rtl:lg:text-right overflow-visible">
+            
+            <div class="reveal-right order-1 lg:order-1">
+                <span class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-nusk-gold/10 text-nusk-gold text-xs font-bold tracking-widest uppercase mb-6 border border-nusk-gold/30 backdrop-blur-sm">
+                    <span class="w-2 h-2 rounded-full bg-nusk-gold animate-pulse"></span>
+                    <span data-i18n="heroBadge">Official Travel Agency</span>
+                </span>
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold mb-6 text-nusk-navy dark:text-white leading-[1.2] lg:leading-[1.1]">
+                    <span data-i18n="hero1">Elevate Your</span><br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-nusk-gold to-yellow-300" data-i18n="hero2">Journey.</span>
+                </h1>
+                <p class="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-lg mx-auto lg:mx-0 mb-8 sm:mb-10 leading-relaxed font-semibold" data-i18n="heroSub">
+                    Experience seamless travel arrangements, from premium flight ticketing to comprehensive Hajj and Umrah packages, managed with absolute precision.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                    <a href="#services" class="px-8 py-4 bg-nusk-gold text-white font-bold rounded-xl hover:bg-yellow-600 hover:-translate-y-1 transition-all shadow-glow text-center" data-i18n="btnPrimary">Explore Services</a>
+                </div>
+            </div>
+
+            <!-- CREATIVE VISUAL COMPOSITION (Floating Glass Ticket) -->
+            <div class="relative w-full h-[320px] sm:h-[450px] lg:h-[500px] flex items-center justify-center reveal-left perspective-1000 order-2 lg:order-2 mt-8 lg:mt-0">
+                
+                <div class="absolute w-[280px] h-[280px] sm:w-[400px] sm:h-[400px] rounded-full border border-nusk-gold/20 flex items-center justify-center animate-spin-slow">
+                    <div class="w-full h-full rounded-full pattern-bg opacity-30 dark:opacity-10 mix-blend-overlay"></div>
+                    <i class="ph ph-compass absolute text-4xl sm:text-6xl text-nusk-gold/30 -top-6 sm:-top-8"></i>
+                    <i class="ph ph-compass absolute text-4xl sm:text-6xl text-nusk-gold/30 -bottom-6 sm:-bottom-8"></i>
+                </div>
+                <div class="absolute w-[200px] h-[200px] sm:w-[250px] sm:h-[250px] rounded-full border-2 border-dashed border-nusk-gold/30 animate-spin-reverse"></div>
+                <div class="absolute w-[100px] h-[100px] sm:w-[150px] sm:h-[150px] bg-nusk-gold/20 rounded-full blur-[40px] sm:blur-[60px] animate-pulse"></div>
+
+                <div class="relative w-[90%] sm:w-full max-w-sm glass-panel p-5 sm:p-8 rounded-3xl shadow-glass animate-float z-20 mx-auto text-left rtl:text-right overflow-hidden">
+                    
+                    <div class="absolute inset-0 flex items-center justify-center pointer-events-none z-0">
+                        <img src="logo.png" alt="" class="w-3/4 object-contain opacity-10 dark:opacity-20 grayscale dark:brightness-0 dark:invert">
+                    </div>
+
+                    <div class="absolute top-0 right-0 w-20 h-20 sm:w-24 sm:h-24 overflow-hidden rounded-tr-3xl opacity-20 z-0">
+                        <div class="absolute -top-10 -right-10 sm:-top-12 sm:-right-12 w-24 h-24 sm:w-32 sm:h-32 pattern-bg"></div>
+                    </div>
+
+                    <div class="flex justify-between items-center mb-6 sm:mb-8 relative z-10">
+                        <div>
+                            <p class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-1" data-i18n="ticketFrom">From</p>
+                            <h3 class="text-3xl sm:text-4xl font-black text-nusk-navy dark:text-white tracking-tighter">SAH</h3>
+                            <p class="text-[10px] sm:text-xs font-bold text-nusk-gold uppercase tracking-widest" data-i18n="citySanaa">Sana'a</p>
+                        </div>
+                        
+                        <div class="flex-1 px-3 sm:px-4 relative flex items-center justify-center h-full">
+                            <div class="w-full border-t border-dashed border-nusk-gold/40"></div>
+                            <div class="absolute w-full h-full overflow-hidden top-0 left-0 flex items-center">
+                                <i class="ph-fill ph-airplane-right absolute text-xl sm:text-2xl text-nusk-gold animate-fly filter drop-shadow-md"></i>
+                            </div>
+                        </div>
+
+                        <div class="text-right rtl:text-left">
+                            <p class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-1" data-i18n="ticketTo">To</p>
+                            <h3 class="text-3xl sm:text-4xl font-black text-nusk-navy dark:text-white tracking-tighter">JED</h3>
+                            <p class="text-[10px] sm:text-xs font-bold text-nusk-gold uppercase tracking-widest" data-i18n="cityJeddah">Jeddah</p>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3 sm:gap-4 mb-4 sm:mb-6 relative z-10">
+                        <div class="p-2 sm:p-3 bg-gray-100/50 dark:bg-white/5 rounded-xl border border-white/50 dark:border-white/10 backdrop-blur-sm">
+                            <p class="text-[8px] sm:text-[9px] uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-1" data-i18n="ticketClass">Class</p>
+                            <p class="font-bold text-xs sm:text-sm text-nusk-navy dark:text-white">VIP Priority</p>
+                        </div>
+                        <div class="p-2 sm:p-3 bg-gray-100/50 dark:bg-white/5 rounded-xl border border-white/50 dark:border-white/10 backdrop-blur-sm">
+                            <p class="text-[8px] sm:text-[9px] uppercase tracking-widest text-gray-500 dark:text-gray-400 mb-1" data-i18n="ticketType">Service</p>
+                            <p class="font-bold text-xs sm:text-sm text-nusk-navy dark:text-white flex items-center gap-1">
+                                <i class="ph-fill ph-mosque text-nusk-gold"></i> Umrah 
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-2 pt-4 sm:pt-6 border-t border-gray-300 dark:border-white/10 flex justify-between items-end relative z-10">
+                        <div class="flex items-center gap-2">
+                            <div class="w-6 h-6 sm:w-8 sm:h-8 rounded-full bg-nusk-gold flex items-center justify-center">
+                                <i class="ph-fill ph-kaaba text-white text-xs sm:text-sm"></i>
+                            </div>
+                            <div>
+                                <p class="text-[8px] sm:text-[9px] uppercase tracking-widest font-bold text-gray-500 dark:text-gray-400" data-i18n="ticketAgency">Agency</p>
+                                <p class="text-xs sm:text-sm font-bold text-nusk-navy dark:text-white tracking-wide">Abwab Travel</p>
+                            </div>
+                        </div>
+                        <i class="ph ph-barcode text-4xl sm:text-5xl text-nusk-navy dark:text-white opacity-40"></i>
+                    </div>
+                </div>
+
+                <div class="absolute -bottom-4 sm:-bottom-8 right-2 sm:right-12 w-16 h-16 sm:w-20 sm:h-20 bg-white dark:bg-nusk-darkCard rounded-xl sm:rounded-2xl shadow-2xl border border-white/50 dark:border-white/10 flex items-center justify-center animate-float delay-100 z-30 transform rotate-12">
+                    <i class="ph-fill ph-stamp text-3xl sm:text-4xl text-nusk-gold"></i>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Modern About & Vision Section -->
+    <section id="about" class="py-16 md:py-24 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-10 md:gap-16 items-center">
+                
+                <div class="grid sm:grid-cols-2 lg:grid-cols-1 gap-6 order-2 lg:order-1">
+                    <div class="reveal-up p-6 md:p-8 bg-white dark:bg-nusk-darkCard rounded-3xl shadow-soft border border-gray-100 dark:border-white/5 hover-lift">
+                        <div class="flex items-center gap-4 mb-4">
+                            <div class="p-3 bg-nusk-gold/10 rounded-2xl"><i class="ph-fill ph-eye text-2xl md:text-3xl text-nusk-gold"></i></div>
+                            <h3 class="text-xl md:text-2xl font-bold text-nusk-navy dark:text-white" data-i18n="visionTitle">Our Vision</h3>
+                        </div>
+                        <p class="text-sm md:text-base text-gray-600 dark:text-gray-400 leading-relaxed font-semibold" data-i18n="visionText">To be the trusted institutional standard for travel and tourism, delivering unwavering quality and peace of mind.</p>
+                    </div>
+                    <div class="reveal-up delay-100 p-6 md:p-8 bg-nusk-navy dark:bg-nusk-darkBg text-white rounded-3xl shadow-glow hover-lift relative overflow-hidden border border-transparent dark:border-white/5">
+                        <div class="absolute right-0 top-0 opacity-10 pattern-bg w-full h-full"></div>
+                        <div class="relative z-10">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="p-3 bg-white/10 rounded-2xl"><i class="ph-fill ph-target text-2xl md:text-3xl text-nusk-gold"></i></div>
+                                <h3 class="text-xl md:text-2xl font-bold text-nusk-gold" data-i18n="missionTitle">Our Mission</h3>
+                            </div>
+                            <p class="text-sm md:text-base text-gray-300 leading-relaxed font-semibold" data-i18n="missionText">To provide meticulously organized travel services, transparent ticketing, and dedicated support, adhering to the highest standards.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-1 lg:order-2 reveal-zoom text-center lg:text-left rtl:lg:text-right">
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-nusk-navy dark:text-white mb-6 flex flex-col lg:flex-row items-center lg:items-start gap-4 justify-center lg:justify-start">
+                        <span class="w-12 h-1 bg-nusk-gold rounded-full"></span>
+                        <span data-i18n="aboutTitle">Institutional Excellence</span>
+                    </h2>
+                    <p class="text-gray-600 dark:text-gray-400 text-base md:text-lg leading-relaxed mb-8 font-semibold" data-i18n="aboutText1">
+                        Established with a commitment to excellence, Abwab Al-Haram Travel & Tourism stands as a pillar of reliability. We specialize in managing complex travel itineraries, ensuring every passenger experiences the highest standard of service.
+                    </p>
+                    
+                    <div class="grid grid-cols-2 gap-4 md:gap-8 pt-8 border-t border-gray-200 dark:border-white/10">
+                        <div>
+                            <h4 class="text-3xl md:text-4xl font-black text-nusk-gold mb-1 md:mb-2">15+</h4>
+                            <p class="text-xs md:text-sm font-bold text-gray-500 uppercase tracking-widest" data-i18n="stat1">Years Exp.</p>
+                        </div>
+                        <div>
+                            <h4 class="text-3xl md:text-4xl font-black text-nusk-gold mb-1 md:mb-2">24/7</h4>
+                            <p class="text-xs md:text-sm font-bold text-gray-500 uppercase tracking-widest" data-i18n="stat2">Support</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Services Grid -->
+    <section id="services" class="py-16 md:py-24 bg-gray-50 dark:bg-nusk-darkBase relative">
+        <div class="absolute inset-0 pattern-bg opacity-[0.02] dark:opacity-[0.04]"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-12 md:mb-16 reveal-up">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-nusk-navy dark:text-white mb-4" data-i18n="servicesTitle">Comprehensive Services</h2>
+                <div class="w-16 md:w-24 h-1 bg-nusk-gold mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                <div class="reveal-up bg-white dark:bg-nusk-darkCard rounded-3xl overflow-hidden shadow-soft hover-lift group border border-gray-100 dark:border-white/5">
+                    <div class="p-6 md:p-8 flex flex-col h-full">
+                        <div class="w-16 h-16 bg-gray-50 dark:bg-nusk-darkBg rounded-2xl flex items-center justify-center mb-6 border border-gray-100 dark:border-white/10 group-hover:bg-nusk-gold group-hover:border-nusk-gold transition-colors">
+                            <i class="ph-fill ph-airplane-tilt text-3xl text-nusk-gold group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="text-lg md:text-xl font-bold text-nusk-navy dark:text-white mb-3" data-i18n="srv1Title">Flight Ticketing</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed font-semibold mb-6 flex-grow" data-i18n="srv1Text">Accurate and rapid flight reservations across all major global airlines.</p>
+                        <div class="w-full border-t border-dashed border-gray-200 dark:border-white/10 pt-4 mt-auto">
+                            <span class="text-xs font-bold text-nusk-gold uppercase tracking-widest flex items-center gap-2 group-hover:translate-x-2 transition-transform" data-i18n="learnMore">Learn More <i class="ph-bold ph-arrow-right rtl:rotate-180"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-up delay-100 bg-white dark:bg-nusk-darkCard rounded-3xl overflow-hidden shadow-soft hover-lift group border border-gray-100 dark:border-white/5">
+                    <div class="p-6 md:p-8 flex flex-col h-full">
+                        <div class="w-16 h-16 bg-gray-50 dark:bg-nusk-darkBg rounded-2xl flex items-center justify-center mb-6 border border-gray-100 dark:border-white/10 group-hover:bg-nusk-gold group-hover:border-nusk-gold transition-colors">
+                            <i class="ph-fill ph-mosque text-3xl text-nusk-gold group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="text-lg md:text-xl font-bold text-nusk-navy dark:text-white mb-3" data-i18n="srv2Title">Hajj & Umrah</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed font-semibold mb-6 flex-grow" data-i18n="srv2Text">End-to-end management of religious journeys, including premium accommodation.</p>
+                        <div class="w-full border-t border-dashed border-gray-200 dark:border-white/10 pt-4 mt-auto">
+                            <span class="text-xs font-bold text-nusk-gold uppercase tracking-widest flex items-center gap-2 group-hover:translate-x-2 transition-transform" data-i18n="learnMore">Learn More <i class="ph-bold ph-arrow-right rtl:rotate-180"></i></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-up delay-200 bg-white dark:bg-nusk-darkCard rounded-3xl overflow-hidden shadow-soft hover-lift group border border-gray-100 dark:border-white/5 sm:col-span-2 lg:col-span-1">
+                    <div class="p-6 md:p-8 flex flex-col h-full">
+                        <div class="w-16 h-16 bg-gray-50 dark:bg-nusk-darkBg rounded-2xl flex items-center justify-center mb-6 border border-gray-100 dark:border-white/10 group-hover:bg-nusk-gold group-hover:border-nusk-gold transition-colors">
+                            <i class="ph-fill ph-passport text-3xl text-nusk-gold group-hover:text-white transition-colors"></i>
+                        </div>
+                        <h3 class="text-lg md:text-xl font-bold text-nusk-navy dark:text-white mb-3" data-i18n="srv3Title">Visa Processing</h3>
+                        <p class="text-gray-600 dark:text-gray-400 text-sm leading-relaxed font-semibold mb-6 flex-grow" data-i18n="srv3Text">Streamlined documentation and processing for tourist, business, and specialized travel visas.</p>
+                        <div class="w-full border-t border-dashed border-gray-200 dark:border-white/10 pt-4 mt-auto">
+                            <span class="text-xs font-bold text-nusk-gold uppercase tracking-widest flex items-center gap-2 group-hover:translate-x-2 transition-transform" data-i18n="learnMore">Learn More <i class="ph-bold ph-arrow-right rtl:rotate-180"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Animated Partners Banner -->
+    <section class="py-8 md:py-12 bg-white dark:bg-nusk-darkBg border-y border-gray-200 dark:border-white/5 overflow-hidden">
+        <div class="w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_64px,_black_calc(100%-64px),transparent_100%)] md:[mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-128px),transparent_100%)]">
+            <ul class="flex items-center justify-center md:justify-start [&_li]:mx-8 md:[&_li]:mx-12 animate-[infinite-scroll_20s_linear_infinite] whitespace-nowrap">
+                <style> @keyframes infinite-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } } </style>
+                <li class="flex items-center gap-2 text-xl md:text-2xl font-bold opacity-40 hover:opacity-100 hover:text-nusk-gold transition-all"><i class="ph-fill ph-buildings"></i> Emirates</li>
+                <li class="flex items-center gap-2 text-xl md:text-2xl font-bold opacity-40 hover:opacity-100 hover:text-nusk-gold transition-all"><i class="ph-fill ph-crown"></i> Saudia</li>
+                <li class="flex items-center gap-2 text-xl md:text-2xl font-bold opacity-40 hover:opacity-100 hover:text-nusk-gold transition-all"><i class="ph-fill ph-briefcase"></i> IATA</li>
+                <li class="flex items-center gap-2 text-xl md:text-2xl font-bold opacity-40 hover:opacity-100 hover:text-nusk-gold transition-all"><i class="ph-fill ph-compass"></i> Amadeus</li>
+                <li class="flex items-center gap-2 text-xl md:text-2xl font-bold opacity-40 hover:opacity-100 hover:text-nusk-gold transition-all"><i class="ph-fill ph-bed"></i> Hilton</li>
+                <li class="flex items-center gap-2 text-xl md:text-2xl font-bold opacity-40 hover:opacity-100 hover:text-nusk-gold transition-all"><i class="ph-fill ph-buildings"></i> Emirates</li>
+                <li class="flex items-center gap-2 text-xl md:text-2xl font-bold opacity-40 hover:opacity-100 hover:text-nusk-gold transition-all"><i class="ph-fill ph-crown"></i> Saudia</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Branches & Contact Section -->
+    <section id="contact" class="py-16 md:py-24 bg-white dark:bg-nusk-darkBg relative overflow-hidden">
+        <div class="absolute inset-0 pattern-bg opacity-[0.03] dark:opacity-[0.05] z-0"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <div class="grid lg:grid-cols-5 gap-12 lg:gap-16 items-start">
+                
+                <div class="reveal-left lg:col-span-2">
+                    <h2 class="text-3xl md:text-4xl font-extrabold mb-6 text-nusk-navy dark:text-white" data-i18n="contactTitle">Get in Touch</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mb-10 font-semibold" data-i18n="contactSub">Our travel experts are ready to assist you in planning your next perfect journey. Visit one of our branches or reach out directly.</p>
+                    
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-5 group">
+                            <div class="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-2xl bg-nusk-gold/10 text-nusk-gold group-hover:bg-nusk-gold group-hover:text-white transition-colors">
+                                <i class="ph-fill ph-phone text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-nusk-navy dark:text-white" data-i18n="contactPhone">Direct Line</h4>
+                                <a href="tel:+9671234567" class="text-nusk-gold font-bold text-lg hover:underline block mt-1" dir="ltr">+967 1 234 567</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-5 group">
+                            <div class="w-12 h-12 flex-shrink-0 flex items-center justify-center rounded-2xl bg-nusk-gold/10 text-nusk-gold group-hover:bg-nusk-gold group-hover:text-white transition-colors">
+                                <i class="ph-fill ph-envelope-simple text-2xl"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-lg text-nusk-navy dark:text-white" data-i18n="contactEmail">Email Address</h4>
+                                <a href="mailto:info@abwab-alharam.com" class="text-gray-500 dark:text-gray-400 text-sm mt-1 hover:text-nusk-gold transition-colors block">info@abwab-alharam.com</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="reveal-right lg:col-span-3">
+                    <h3 class="text-2xl font-bold text-nusk-navy dark:text-white mb-8 flex items-center gap-3">
+                        <i class="ph-fill ph-buildings text-nusk-gold"></i>
+                        <span data-i18n="branchesTitle">Our Locations</span>
+                    </h3>
+                    
+                    <div class="grid sm:grid-cols-2 gap-6">
+                        <div class="sm:col-span-2 p-6 md:p-8 bg-gray-50 dark:bg-nusk-darkCard rounded-3xl shadow-soft border border-gray-100 dark:border-white/5 hover-lift">
+                            <div class="flex items-center justify-between mb-4">
+                                <h4 class="font-bold text-xl text-nusk-navy dark:text-white" data-i18n="branch1Title">Sana'a Headquarters</h4>
+                                <div class="px-3 py-1 bg-nusk-gold/10 text-nusk-gold text-xs font-bold uppercase rounded-full tracking-widest">Main</div>
+                            </div>
+                            <div class="flex gap-3 text-gray-500 dark:text-gray-400 font-semibold">
+                                <i class="ph-fill ph-map-pin text-xl text-nusk-gold flex-shrink-0"></i>
+                                <p class="text-sm leading-relaxed" data-i18n="branch1Desc">Al-Zubairi Financial District, Capital Secretariat, Republic of Yemen</p>
+                            </div>
+                        </div>
+                        
+                        <div class="p-6 md:p-8 bg-gray-50 dark:bg-nusk-darkCard rounded-3xl shadow-soft border border-gray-100 dark:border-white/5 hover-lift">
+                            <h4 class="font-bold text-lg text-nusk-navy dark:text-white mb-4" data-i18n="branch2Title">Aden Branch</h4>
+                            <div class="flex gap-3 text-gray-500 dark:text-gray-400 font-semibold">
+                                <i class="ph-fill ph-map-pin text-xl text-nusk-gold flex-shrink-0"></i>
+                                <p class="text-sm leading-relaxed" data-i18n="branch2Desc">Khormaksar District, Aden, Republic of Yemen</p>
+                            </div>
+                        </div>
+
+                        <div class="p-6 md:p-8 bg-gray-50 dark:bg-nusk-darkCard rounded-3xl shadow-soft border border-gray-100 dark:border-white/5 hover-lift">
+                            <h4 class="font-bold text-lg text-nusk-navy dark:text-white mb-4" data-i18n="branch3Title">Dubai Desk</h4>
+                            <div class="flex gap-3 text-gray-500 dark:text-gray-400 font-semibold">
+                                <i class="ph-fill ph-map-pin text-xl text-nusk-gold flex-shrink-0"></i>
+                                <p class="text-sm leading-relaxed" data-i18n="branch3Desc">Sheikh Zayed Road, Dubai, United Arab Emirates</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="mt-16 sm:mt-24 pt-8 border-t border-gray-200 dark:border-white/10 flex flex-col md:flex-row justify-between items-center gap-4 reveal-up">
+                <p class="text-xs sm:text-sm font-bold text-gray-400 tracking-widest uppercase text-center" data-i18n="footerText">© 2026 Abwab Al-Haram Travel. All rights reserved.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 dark:bg-white/5 text-gray-500 hover:text-white hover:bg-nusk-gold transition-all"><i class="ph-fill ph-facebook-logo text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 dark:bg-white/5 text-gray-500 hover:text-white hover:bg-nusk-gold transition-all"><i class="ph-fill ph-instagram-logo text-lg"></i></a>
+                    <a href="#" class="w-10 h-10 rounded-full flex items-center justify-center bg-gray-100 dark:bg-white/5 text-gray-500 hover:text-white hover:bg-nusk-gold transition-all"><i class="ph-fill ph-twitter-logo text-lg"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Logic Script -->
+    <script>
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileMenuIcon = document.getElementById('mobileMenuIcon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMobileMenu() {
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.remove('hidden');
+                setTimeout(() => {
+                    mobileMenu.classList.remove('scale-y-0', 'opacity-0');
+                    mobileMenu.classList.add('scale-y-100', 'opacity-100');
+                    mobileMenuIcon.classList.replace('ph-list', 'ph-x');
+                }, 10);
+            } else {
+                mobileMenu.classList.remove('scale-y-100', 'opacity-100');
+                mobileMenu.classList.add('scale-y-0', 'opacity-0');
+                mobileMenuIcon.classList.replace('ph-x', 'ph-list');
+                setTimeout(() => {
+                    mobileMenu.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+        mobileLinks.forEach(link => link.addEventListener('click', toggleMobileMenu));
+
+        const translations = {
+            en: {
+                logoText: "Al-Haram",
+                navAbout: "About Us", navServices: "Services", navContact: "Branches", navContactUs: "Contact Us",
+                heroBadge: "Official Travel Agency",
+                hero1: "Elevate Your", hero2: "Journey.",
+                heroSub: "Experience seamless travel arrangements, from premium flight ticketing to comprehensive Hajj and Umrah packages, managed with absolute precision.",
+                btnPrimary: "Explore Services",
+                ticketFrom: "Origin", ticketTo: "Dest.", citySanaa: "Sana'a", cityJeddah: "Jeddah",
+                ticketClass: "Class", ticketType: "Service", ticketAgency: "Agency",
+                visionTitle: "Our Vision", visionText: "To be the trusted institutional standard for travel and tourism, delivering unwavering quality and peace of mind.",
+                missionTitle: "Our Mission", missionText: "To provide meticulously organized travel services, transparent ticketing, and dedicated support, adhering to the highest standards.",
+                aboutTitle: "Institutional Excellence",
+                aboutText1: "Established with a commitment to excellence, Abwab Al-Haram Travel & Tourism stands as a pillar of reliability. We specialize in managing complex travel itineraries, ensuring every passenger experiences the highest standard of service.",
+                stat1: "Years Exp.", stat2: "Support",
+                servicesTitle: "Comprehensive Services",
+                srv1Title: "Flight Ticketing", srv1Text: "Accurate and rapid flight reservations across all major global airlines.",
+                srv2Title: "Hajj & Umrah", srv2Text: "End-to-end management of religious journeys, including premium accommodation.",
+                srv3Title: "Visa Processing", srv3Text: "Streamlined documentation and processing for tourist, business, and specialized travel visas.",
+                learnMore: 'Learn More <i class="ph-bold ph-arrow-right rtl:rotate-180"></i>',
+                contactTitle: "Get in Touch", contactSub: "Our travel experts are ready to assist you in planning your next perfect journey. Visit one of our branches or reach out directly.",
+                branchesTitle: "Our Locations",
+                branch1Title: "Sana'a Headquarters", branch1Desc: "Al-Zubairi Financial District, Capital Secretariat, Republic of Yemen",
+                branch2Title: "Aden Branch", branch2Desc: "Khormaksar District, Aden, Republic of Yemen",
+                branch3Title: "Dubai Desk", branch3Desc: "Sheikh Zayed Road, Dubai, United Arab Emirates",
+                contactPhone: "Direct Line", contactEmail: "Email Address",
+                footerText: "© 2026 Abwab Al-Haram Travel. All rights reserved."
+            },
+            ar: {
+                logoText: "الحرم",
+                navAbout: "عن الشركة", navServices: "خدماتنا", navContact: "فروعنا", navContactUs: "اتصل بنا",
+                heroBadge: "وكالة السفر المعتمدة",
+                hero1: "ارتقِ", hero2: "برحلتك.",
+                heroSub: "استمتع بترتيبات سفر سلسة، بدءاً من حجوزات الطيران المتميزة وحتى باقات الحج والعمرة الشاملة، والتي تتم إدارتها بدقة مطلقة.",
+                btnPrimary: "استكشف خدماتنا",
+                ticketFrom: "من", ticketTo: "إلى", citySanaa: "صنعاء", cityJeddah: "جدة",
+                ticketClass: "الدرجة", ticketType: "الخدمة", ticketAgency: "الوكالة",
+                visionTitle: "رؤيتنا", visionText: "أن نكون المعيار المؤسسي الموثوق للسفر والسياحة، وتقديم جودة ثابتة وراحة بال لكل مسافر.",
+                missionTitle: "مهمتنا", missionText: "تقديم خدمات سفر منظمة بدقة، وشفافية في إصدار التذاكر، ودعم مخصص، مع الالتزام بأعلى المعايير المهنية.",
+                aboutTitle: "التميز المؤسسي",
+                aboutText1: "تأسست وكالة أبواب الحرم للسفر والسياحة بالتزام راسخ بالتميز، وتقف كركيزة للموثوقية. نحن متخصصون في إدارة مسارات السفر المعقدة، لضمان حصول كل مسافر على أعلى مستوى من الخدمة.",
+                stat1: "سنوات خبرة", stat2: "دعم مستمر",
+                servicesTitle: "خدمات متكاملة",
+                srv1Title: "حجز الطيران", srv1Text: "حجوزات طيران دقيقة وسريعة عبر جميع شركات الطيران العالمية الكبرى.",
+                srv2Title: "الحج والعمرة", srv2Text: "إدارة شاملة للرحلات الدينية، بما في ذلك الإقامة الفاخرة والنقل.",
+                srv3Title: "تأشيرات السفر", srv3Text: "تبسيط الوثائق والمعالجة للتأشيرات السياحية والتجارية حول العالم.",
+                learnMore: 'اعرف المزيد <i class="ph-bold ph-arrow-left"></i>',
+                contactTitle: "تواصل معنا", contactSub: "خبراء السفر لدينا مستعدون لمساعدتك في التخطيط لرحلتك المثالية القادمة. تفضل بزيارة أحد فروعنا أو تواصل معنا مباشرة.",
+                branchesTitle: "فروعنا",
+                branch1Title: "المقر الرئيسي - صنعاء", branch1Desc: "حي الزبيري المالي، أمانة العاصمة، الجمهورية اليمنية",
+                branch2Title: "فرع عدن", branch2Desc: "مديرية خور مكسر، عدن، الجمهورية اليمنية",
+                branch3Title: "مكتب دبي", branch3Desc: "شارع الشيخ زايد، دبي، الإمارات العربية المتحدة",
+                contactPhone: "الخط المباشر", contactEmail: "البريد الإلكتروني",
+                footerText: "© 2026 أبواب الحرم للسفر والسياحة. جميع الحقوق محفوظة."
+            }
+        };
+
+        let currentLang = 'en';
+        const langBtn = document.getElementById('langToggle');
+        const themeBtn = document.getElementById('themeToggle');
+        const html = document.documentElement;
+
+        function updateContent() {
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.innerHTML = translations[currentLang][key];
+                }
+            });
+            
+            if (currentLang === 'ar') {
+                html.setAttribute('dir', 'rtl');
+                html.setAttribute('lang', 'ar');
+                langBtn.textContent = 'EN';
+            } else {
+                html.setAttribute('dir', 'ltr');
+                html.setAttribute('lang', 'en');
+                langBtn.textContent = 'عربي';
+            }
+        }
+
+        langBtn.addEventListener('click', () => {
+            currentLang = currentLang === 'en' ? 'ar' : 'en';
+            updateContent();
+        });
+
+        themeBtn.addEventListener('click', () => {
+            html.classList.toggle('dark');
+        });
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Automatic Time-Based Theme initialization logic is run in head to avoid flash,
+            // but we ensure toggle works properly over it.
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); 
+                    }
+                });
+            }, observerOptions);
+
+            const elementsToAnimate = document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right, .reveal-zoom');
+            elementsToAnimate.forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
